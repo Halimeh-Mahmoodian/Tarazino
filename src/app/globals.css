@@ -21,7 +21,7 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --ink-accent: #a4dbab;
+  --ink-accent: color-mix(in srgb, var(--accent) 55%, #ffffff);
   --surface: #1a251e;
   --bg: #121a16;
   --panel-muted: #202e25;

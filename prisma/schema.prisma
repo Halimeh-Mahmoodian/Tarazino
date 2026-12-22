@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum EntryType {
+  EXPENSE
+  INCOME
+}
+
+enum PaymentMethod {
+  POS
+  GATEWAY
+  CARD
+  PAYA
+}
+
+model Category {
+  id           String        @id
+  name         String        @unique
+  icon         String
+  color        String
+  type         EntryType
+  bucket       String        @default("essential")
+  transactions Transaction[]
+  budgets      Budget[]
+}
+
+model BankAccount {
+  id           String        @id
+  name         String        @unique
+  transactions Transaction[]
+}
+
+model Transaction {
+  id          String         @id @default(cuid())
+  title       String
+  description String         @default("")
+  type        EntryType
+  amount      Int
+  date        DateTime
+  categoryId  String
+  category    Category       @relation(fields: [categoryId], references: [id])
+  accountId   String?
+  account     BankAccount?   @relation(fields: [accountId], references: [id], onDelete: SetNull)
+  method      PaymentMethod?
+  createdAt   DateTime       @default(now())
+
+  @@index([date, type])
+  @@index([categoryId, date])
+  @@index([accountId])
+}
+
+model Budget {
+  id         String   @id @default(cuid())
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+  month      String
+  limit      Int
+
+  @@unique([categoryId, month])
+  @@index([month])
+}
+
+model AppSettings {
+  id       Int    @id @default(1)
+  currency String @default("TOMAN")
+  theme    String @default("LIGHT")
+  accent   String @default("green")
+  language String @default("fa")
+}

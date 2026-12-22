@@ -77,6 +77,15 @@ try {
     data: { currency: "RIAL", theme: "DARK", accent: "violet" },
   });
   assert.equal((await api("/settings")).currency, "RIAL");
+  const html = await fetch(`${base}/settings`).then((response) =>
+    response.text(),
+  );
+  assert.match(html, /<meta name="theme-color" content="#46375e"/);
+  assert.match(html, /<html[^>]+data-theme="dark"/);
+  const manifest = await fetch(`${base}/manifest.webmanifest`).then(
+    (response) => response.json(),
+  );
+  assert.equal(manifest.short_name, "ترازینو");
   await api("/backup", {
     method: "POST",
     data: { ...snapshot, accounts: [] },

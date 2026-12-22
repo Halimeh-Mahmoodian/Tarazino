@@ -1,16 +1,8 @@
 import type { MetadataRoute } from "next";
-import { db } from "@/lib/db";
-import { accents } from "@/lib/shared";
-export const dynamic = "force-dynamic";
-export default async function manifest(): Promise<MetadataRoute.Manifest> {
-  let accent: keyof typeof accents = "green";
-  try {
-    const s = await db.appSettings.findUnique({ where: { id: 1 } });
-    if (s && s.accent in accents) accent = s.accent as keyof typeof accents;
-  } catch {}
+export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "ترازینو | مدیریت مالی شخصی",
+    name: "ترازینو",
     short_name: "ترازینو",
     description: "مدیریت درآمد، هزینه و بودجهٔ شخصی",
     lang: "fa",
@@ -20,7 +12,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     display: "standalone",
     orientation: "portrait-primary",
     background_color: "#f7f8f5",
-    theme_color: accents[accent][0],
+    theme_color: "#3e8a52",
     icons: [
       {
         src: "/icon-192.png",

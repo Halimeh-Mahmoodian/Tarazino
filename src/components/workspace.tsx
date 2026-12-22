@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import {
   accents,
+  browserThemeColor,
   currencyLabel,
   type Account,
   type Category,
@@ -46,24 +47,18 @@ const nav = [
   { href: "/budgets", label: "بودجه‌بندی‌ها", icon: Target },
   { href: "/settings", label: "تنظیمات", icon: Gear },
 ];
-const fallback: Settings = {
-  currency: "TOMAN",
-  theme: "LIGHT",
-  accent: "green",
-  language: "fa",
-};
 type Lookups = {
   categories: Category[];
   accounts: Account[];
   months: string[];
 };
-export function Workspace() {
+export function Workspace({ initialSettings }: { initialSettings: Settings }) {
   const path = usePathname() || "/",
     router = useRouter(),
     current = monthOf(today());
   const [intro, setIntro] = useState<number | null>(null),
     [ready, setReady] = useState(false),
-    [s, setS] = useState<Settings>(fallback),
+    [s, setS] = useState<Settings>(initialSettings),
     [lookup, setLookup] = useState<Lookups>(),
     [revision, setRevision] = useState(0),
     [data, setData] = useState<Dashboard>(),
@@ -123,18 +118,12 @@ export function Workspace() {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = s.theme.toLowerCase();
-    const accent = accents[s.accent]?.[0] ?? "#3E8A52";
-    root.style.setProperty("--accent", accent);
-    let meta = document.querySelector<HTMLMetaElement>(
+    root.style.setProperty("--accent", accents[s.accent][0]);
+    const themeMeta = document.head.querySelector<HTMLMetaElement>(
       'meta[name="theme-color"]',
     );
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.name = "theme-color";
-      document.head.appendChild(meta);
-    }
-    meta.content = accent;
-  }, [s]);
+    if (themeMeta) themeMeta.content = browserThemeColor(s);
+  }, [s, path]);
   useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => setToast(""), 4200);

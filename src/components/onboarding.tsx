@@ -1,11 +1,5 @@
 "use client";
-import {
-  ArrowLeft,
-  ChartNoAxesCombined,
-  ShieldCheck,
-  Wallet,
-  Target,
-} from "lucide-react";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import { Brand } from "./ui";
 const slides = [
@@ -93,28 +87,17 @@ export function Onboarding({
             ))}
           </div>
         </div>
-        <div className={`intro-art intro-${slide.art}`}>
-          <div className="intro-orbit orbit-one" />
-          <div className="intro-orbit orbit-two" />
-          <i className="art-token token-up">
-            <Target size={25} />
-          </i>
-          <i className="art-token token-down">
-            <ChartNoAxesCombined size={25} />
-          </i>
+        <div className="intro-art">
           <div className="art-image">
             <Image
-              src={`/${slide.art}.png`}
+              src={`/${slide.art}-clean.webp`}
               alt=""
-              width={245}
-              height={245}
+              fill
               priority
               unoptimized
             />
           </div>
-          <span className="art-caption">
-            <Wallet size={17} /> ترازینو · همراه مالی شما
-          </span>
+          <span className="art-caption">ترازینو · همراه مالی شما</span>
         </div>
       </main>
       <footer className="intro-foot">

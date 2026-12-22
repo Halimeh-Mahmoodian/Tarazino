@@ -31,6 +31,34 @@ export interface Settings {
   accent: keyof typeof accents;
   language: "fa";
 }
+export const defaultSettings: Settings = {
+  currency: "TOMAN",
+  theme: "LIGHT",
+  accent: "green",
+  language: "fa",
+};
+
+export function browserThemeColor({
+  theme,
+  accent,
+}: Pick<Settings, "theme" | "accent">) {
+  const color = accents[accent]?.[0] ?? accents.green[0];
+  if (theme !== "DARK") return color;
+  // Blend the selected accent into the dark canvas; browsers need a literal color.
+  const canvas = [0x12, 0x1a, 0x16];
+  return `#${canvas
+    .map((base, index) =>
+      Math.round(
+        (base +
+          Number.parseInt(color.slice(1 + index * 2, 3 + index * 2), 16)) /
+          2,
+      )
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("")}`;
+}
+
 export interface Entry {
   id: string;
   title: string;

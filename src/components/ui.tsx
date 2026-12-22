@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import {
   useEffect,
   useRef,
@@ -93,11 +94,16 @@ export function Empty({ title, body }: { title: string; body: string }) {
 export function Brand() {
   return (
     <span className="brand">
-      <i>
-        <Wallet size={23} />
-      </i>
+      <Image
+        className="brand-icon"
+        src="/icon-192.png"
+        alt=""
+        width={45}
+        height={45}
+        unoptimized
+      />
       <span>
-        تراز<span className="brand-accent">ینو</span>
+        ترازینو
         <small>مدیریت مالی شخصی</small>
       </span>
     </span>

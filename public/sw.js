@@ -1,4 +1,4 @@
-const CACHE = "rial-planner-offline-v1";
+const CACHE = "tarazino-offline-v1";
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
@@ -15,7 +15,9 @@ self.addEventListener("activate", (event) => {
         Promise.all(
           keys
             .filter(
-              (key) => key.startsWith("rial-planner-offline-") && key !== CACHE,
+              (key) =>
+                key.startsWith("rial-planner-offline-") ||
+                (key.startsWith("tarazino-offline-") && key !== CACHE),
             )
             .map((key) => caches.delete(key)),
         ),

@@ -52,7 +52,7 @@ export function Preferences({
       );
       const a = document.createElement("a");
       a.href = href;
-      a.download = `rial-planner-${today()}.json`;
+      a.download = `tarazino-${today()}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(href), 1000);
       notify("فایل پشتیبان آماده شد.");

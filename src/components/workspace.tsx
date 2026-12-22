@@ -331,7 +331,7 @@ export function Workspace({ initialSettings }: { initialSettings: Settings }) {
         </main>
       </div>
       <nav className="mobile-nav" aria-label="ناوبری پایین صفحه">
-        {[nav[0], nav[1]].map(navLink)}
+        {[nav[1], nav[2]].map(navLink)}
         <button
           className="fab"
           type="button"
@@ -341,7 +341,7 @@ export function Workspace({ initialSettings }: { initialSettings: Settings }) {
         >
           <Plus size={27} />
         </button>
-        {[nav[2], nav[4]].map(navLink)}
+        {[nav[3], nav[4]].map(navLink)}
       </nav>
       {edit && lookup && (
         <EntryForm

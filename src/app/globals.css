@@ -1476,7 +1476,9 @@ h1 {
     gap: 6px;
   }
   .top-actions > .icon-btn {
-    display: none;
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
   }
   .mobile-back {
     border: 0;

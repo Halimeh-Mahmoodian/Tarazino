@@ -47,10 +47,9 @@ export function Chart({
         dataKey="label"
         tickLine={false}
         axisLine={false}
-        interval="preserveStartEnd"
-        minTickGap={15}
+        interval={0}
         tickMargin={10}
-        tick={{ fontSize: 11, fill: "var(--muted)" }}
+        tick={{ fontSize: 10, fill: "var(--muted)" }}
       />
       <YAxis
         tickLine={false}

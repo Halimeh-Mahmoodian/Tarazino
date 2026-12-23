@@ -27,6 +27,8 @@
 ## تصاویر محیط برنامه (Screenshots)
 
 ![داشبورد دسکتاپ](docs/screenshots/desktop-dashboard.png)
+
+
 ![داشبورد موبایل](docs/screenshots/mobile-dashboard.png)
 
 ---

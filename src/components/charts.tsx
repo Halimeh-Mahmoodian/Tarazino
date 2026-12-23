@@ -47,8 +47,7 @@ export function Chart({
         dataKey="label"
         tickLine={false}
         axisLine={false}
-        interval="preserveStartEnd"
-        minTickGap={15}
+        interval={data.length <= 7 ? 0 : 1}
         tickMargin={10}
         angle={-40}
         textAnchor="end"

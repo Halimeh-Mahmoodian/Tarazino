@@ -47,7 +47,11 @@ export function Chart({
         dataKey="label"
         tickLine={false}
         axisLine={false}
-        interval={0}
+        interval="preserveStartEnd"
+        angle={-40}
+        textAnchor="end"
+        height={48}
+        minTickGap={15}
         tickMargin={10}
         tick={{ fontSize: 10, fill: "var(--muted)" }}
       />

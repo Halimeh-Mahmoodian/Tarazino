@@ -48,12 +48,12 @@ export function Chart({
         tickLine={false}
         axisLine={false}
         interval="preserveStartEnd"
+        minTickGap={15}
+        tickMargin={10}
         angle={-40}
         textAnchor="end"
         height={48}
-        minTickGap={15}
-        tickMargin={10}
-        tick={{ fontSize: 10, fill: "var(--muted)" }}
+        tick={{ fontSize: 11, fill: "var(--muted)" }}
       />
       <YAxis
         tickLine={false}
